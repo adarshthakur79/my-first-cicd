@@ -1,0 +1,10 @@
+name: Hello Robot
+
+on: push
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Namaste! Main tumhara CI robot hoon 🤖"
+      - run: echo "Aaj ka date hai:" && date
