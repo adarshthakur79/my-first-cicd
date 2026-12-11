@@ -3,8 +3,11 @@ name: Hello Robot
 on: push
 
 jobs:
-  say-hello:
+  check-readme:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Namaste! Main tumhara CI robot hoon 🤖"
-      - run: echo "Aaj ka date hai:" && date
+      - uses: actions/checkout@v4
+
+      - run: echo "Main README check kar raha hoon 🔍"
+
+      - run: grep "CICD" README.md
