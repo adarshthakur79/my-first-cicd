@@ -7,7 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - run: echo "Main README check kar raha hoon 🔍"
-
       - run: grep "CICD" README.md
+
+  deploy:
+    needs: check-readme
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Castle ko shop window mein laga raha hoon 🏰"
