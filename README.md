@@ -1,2 +1,2 @@
 # my-first-cicd
-Ye mera pehla CICD project hai 🚀
+Ye mera pehla cicd project hai 🚀
