@@ -1,6 +1,9 @@
 name: Hello Robot
 
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   test:
@@ -15,6 +18,7 @@ jobs:
 
   deploy:
     needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - run: echo "Deploy ho raha hai"
