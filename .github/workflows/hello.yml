@@ -3,14 +3,18 @@ name: Hello Robot
 on: push
 
 jobs:
-  check-readme:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: grep "CICD" README.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest
 
   deploy:
-    needs: check-readme
+    needs: test
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Castle ko shop window mein laga raha hoon 🏰"
+      - run: echo "Deploy ho raha hai"
